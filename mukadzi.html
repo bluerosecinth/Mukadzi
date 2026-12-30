@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#D96B43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mukadzi ZW" />
+  <meta name="application-name" content="Mukadzi ZW" />
+  <title>Mukadzi ZW — Between Selfhood and Lineage</title>
+
+  <!-- Inline Pink & Orange Flower + Crescent/Sickle App Icon (Zero External Images) -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D96B43'/%3E%3Cstop offset='100%25' stop-color='%23E5A9A9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 36c-25 0-45 20-45 45 0 21.5 15 39.5 35 44-12.5-6.5-21.5-19.5-21.5-34.5 0-21 17-38 38-38 7.5 0 14 2 20 5.5C110 44.5 100.5 36 90 36z' fill='%23FCF8F4' fill-opacity='0.95'/%3E%3Cpath d='M90 140V68' stroke='%23FCF8F4' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M90 100c-14-4-22-16-22-30 12 2 20 12 22 30z' fill='%23FCF8F4' fill-opacity='0.92'/%3E%3Cpath d='M90 92c14-4 22-16 22-30-12 2-20 12-22 30z' fill='%23FCF8F4' fill-opacity='0.82'/%3E%3Ccircle cx='90' cy='58' r='5.5' fill='%23FCF8F4'/%3E%3C/svg%3E" />
+  <link id="apple-icon-link" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D96B43'/%3E%3Cstop offset='100%25' stop-color='%23E5A9A9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M90 36c-25 0-45 20-45 45 0 21.5 15 39.5 35 44-12.5-6.5-21.5-19.5-21.5-34.5 0-21 17-38 38-38 7.5 0 14 2 20 5.5C110 44.5 100.5 36 90 36z' fill='%23FCF8F4' fill-opacity='0.95'/%3E%3Cpath d='M90 140V68' stroke='%23FCF8F4' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M90 100c-14-4-22-16-22-30 12 2 20 12 22 30z' fill='%23FCF8F4' fill-opacity='0.92'/%3E%3Cpath d='M90 92c14-4 22-16 22-30-12 2-20 12-22 30z' fill='%23FCF8F4' fill-opacity='0.82'/%3E%3Ccircle cx='90' cy='58' r='5.5' fill='%23FCF8F4'/%3E%3C/svg%3E" />
+
+  <!-- Inline Web App Manifest for Android / Chrome Installability -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Mukadzi%20ZW%22%2C%22short_name%22%3A%22Mukadzi%20ZW%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FCF8F4%22%2C%22theme_color%22%3A%22%23D96B43%22%2C%22description%22%3A%22A%20zero-data%2C%20private%20reflection%20sanctuary.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bcharset%3Dutf-8%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520180%2520180'%253E%253Cdefs%253E%253ClinearGradient%2520id%3D'g'%2520x1%3D'0%2525'%2520y1%3D'0%2525'%2520x2%3D'100%2525'%2520y2%3D'100%2525'%253E%253Cstop%2520offset%3D'0%2525'%2520stop-color%3D'%2523D96B43'%2F%253E%253Cstop%2520offset%3D'100%2525'%2520stop-color%3D'%2523E5A9A9'%2F%253E%253C%2FlinearGradient%253E%253C%2Fdefs%253E%253Crect%2520width%3D'180'%2520height%3D'180'%2520rx%3D'40'%2520fill%3D'url(%2523g)'%2F%253E%253Cpath%2520d%3D'M90%252036c-25%25200-45%252020-45%252045%25200%252021.5%252015%252039.5%252035%252044-12.5-6.5-21.5-19.5-21.5-34.5%25200-21%252017-38%252038-38%25207.5%25200%252014%25202%252020%25205.5C110%252044.5%2520100.5%252036%252090%252036z'%2520fill%3D'%2523FCF8F4'%2520fill-opacity%3D'0.95'%2F%253E%253Cpath%2520d%3D'M90%2520140V68'%2520stroke%3D'%2523FCF8F4'%2520stroke-width%3D'5'%2520stroke-linecap%3D'round'%2F%253E%253Cpath%2520d%3D'M90%2520100c-14-4-22-16-22-30%252012%25202%252020%252012%252022%252030z'%2520fill%3D'%2523FCF8F4'%2520fill-opacity%3D'0.92'%2F%253E%253Cpath%2520d%3D'M90%252092c14-4%252022-16%252022-30-12%25202-20%252012-22%252030z'%2520fill%3D'%2523FCF8F4'%2520fill-opacity%3D'0.82'%2F%253E%253Ccircle%2520cx%3D'90'%2520cy%3D'58'%2520r%3D'5.5'%2520fill%3D'%2523FCF8F4'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22180x180%20512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#2D241E',
+            clay: '#C95B34',
+            sunset: '#D96B43',
+            peach: '#FBE6D8',
+            rose: '#D48C8C',
+            blush: '#E5A9A9',
+            blushWash: '#FDF0EC',
+            sage: '#5F7A61',
+            sageWash: '#E9F0E9',
+            gold: '#D99B52',
+            cream: '#FCF8F4',
+            parchment: '#F8EFE7',
+            line: '#EBDCD0',
+            muted: '#7A6558',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #EFE5DC;
+      color: #2D241E;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 640px) {
+      .phone-shell {
+        box-shadow: 0 28px 65px -18px rgba(45, 36, 30, 0.24), 0 0 0 1px rgba(217, 107, 67, 0.14);
+      }
+    }
+
+    /* Sun-baked editorial CSS gradients — zero external image bytes */
+    .editorial-glow-card {
+      background-color: #2D241E;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(217, 107, 67, 0.36) 0%, rgba(217, 107, 67, 0) 52%),
+        radial-gradient(circle at 12% 88%, rgba(229, 169, 169, 0.28) 0%, rgba(229, 169, 169, 0) 56%),
+        radial-gradient(circle at 75% 85%, rgba(95, 122, 97, 0.28) 0%, rgba(45, 36, 30, 0) 58%);
+    }
+    .vision-glow-header {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(251, 230, 216, 0.9) 0%, rgba(253, 240, 236, 0.5) 45%, rgba(252, 248, 244, 0) 75%);
+    }
+    .logo-gradient-bg {
+      background: linear-gradient(135deg, #D96B43 0%, #E5A9A9 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-6">
+
+  <!-- Mobile-First App Shell -->
+  <div class="phone-shell relative w-full sm:w-[414px] h-[100dvh] sm:h-[852px] bg-cream sm:rounded-[38px] overflow-hidden flex flex-col">
+
+    <!-- Top Brand Header -->
+    <header class="shrink-0 px-5 pt-4 pb-2.5 bg-cream border-b border-line flex items-center justify-between z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl logo-gradient-bg flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M40 16c-11 0-20 9-20 20 0 9.5 6.6 17.4 15.5 19.5-5.6-2.8-9.5-8.6-9.5-15.3 0-9.4 7.6-17 17-17 3.2 0 6.2.9 8.7 2.4C49 19.7 44.8 16 40 16z" fill="#FCF8F4" opacity="0.95"/>
+            <path d="M40 62V30" stroke="#FCF8F4" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 44c-6-2-10-7-10-13 5 1 9 5 10 13z" fill="#FCF8F4" opacity="0.9"/>
+            <path d="M40 40c6-2 10-7 10-13-5 1-9 5-10 13z" fill="#FCF8F4" opacity="0.8"/>
+            <circle cx="40" cy="25" r="2.5" fill="#FCF8F4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-xl font-bold tracking-[0.14em] text-espresso leading-none">MUKADZI ZW</h1>
+          <p class="text-[10px] text-muted italic mt-0.5">Between selfhood and lineage.</p>
+        </div>
+      </div>
+      <button type="button" id="regional-btn" class="text-[10px] font-semibold tracking-wide uppercase px-2.5 py-1.5 rounded-full bg-sageWash border border-sage/35 text-sage hover:border-sage transition-colors flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+        ZW · Shona
+      </button>
+    </header>
+
+    <!-- Persistent Zero-Data Trust Strip -->
+    <div class="shrink-0 w-full px-4 py-1.5 bg-espresso text-cream text-[10px] font-medium tracking-wide flex items-center justify-center gap-1.5 z-30">
+      <svg class="w-3 h-3 text-blush shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+      </svg>
+      <span>Zero-Data Sanctuary · No Accounts · No Emails · No Tracking</span>
+    </div>
+
+    <!-- Scrollable Content Area -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-5 pb-28">
+
+      <!-- ======================== TAB 1: SAFETY (DEFAULT LANDING SCREEN) ======================== -->
+      <section id="panel-safety" class="tab-panel active space-y-4">
+        <!-- Hero Reassurance Card with Matching Pink & Orange Logo -->
+        <div class="editorial-glow-card relative text-cream rounded-2xl p-5 shadow-md overflow-hidden border border-sunset/40">
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-sunset/25 blur-xl pointer-events-none"></div>
+          <div class="absolute -left-6 -bottom-6 w-24 h-24 rounded-full bg-blush/20 blur-xl pointer-events-none"></div>
+
+          <!-- Matching Pink & Orange Flower + Crescent/Sickle App Icon Emblem -->
+          <div class="relative flex justify-center mb-3">
+            <div class="w-16 h-16 rounded-2xl logo-gradient-bg shadow-lg flex items-center justify-center border border-cream/30">
+              <svg class="w-11 h-11" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M40 16c-11 0-20 9-20 20 0 9.5 6.6 17.4 15.5 19.5-5.6-2.8-9.5-8.6-9.5-15.3 0-9.4 7.6-17 17-17 3.2 0 6.2.9 8.7 2.4C49 19.7 44.8 16 40 16z" fill="#FCF8F4" opacity="0.96"/>
+                <path d="M40 62V30" stroke="#FCF8F4" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M40 44c-6-2-10-7-10-13 5 1 9 5 10 13z" fill="#FCF8F4" opacity="0.92"/>
+                <path d="M40 40c6-2 10-7 10-13-5 1-9 5-10 13z" fill="#FCF8F4" opacity="0.82"/>
+                <circle cx="40" cy="25" r="2.6" fill="#FCF8F4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="text-center relative">
+            <span class="text-[10px] uppercase tracking-[0.18em] text-peach font-semibold">Zero-Data Sanctuary</span>
+            <h2 class="font-serif text-2xl leading-snug font-bold mt-1.5 mb-2">
+              You are safe here. Nothing is tracked.
+            </h2>
+            <p class="text-xs text-cream/90 leading-relaxed">
+              Before you read or write a single word, know that <strong>Mukadzi ZW</strong> collects zero personal data about you. Everything stays strictly on your own device.
+            </p>
+          </div>
+        </div>
+
+        <!-- Front-Page Add to Home Screen Button -->
+        <button type="button" id="install-pwa-btn" class="w-full py-3 px-4 rounded-2xl bg-blushWash border border-blush text-espresso text-xs font-semibold shadow-sm hover:border-sunset transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-sunset shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/>
+          </svg>
+          <span>Add Mukadzi ZW to Home Screen</span>
+        </button>
+
+        <!-- Delicate Botanical Line-Art Divider -->
+        <div class="flex items-center justify-center py-0.5" aria-hidden="true">
+          <svg class="w-40 h-5" viewBox="0 0 180 20" fill="none" stroke-width="1" stroke-linecap="round">
+            <line x1="8" y1="10" x2="72" y2="10" stroke="#E5A9A9" opacity="0.8"/>
+            <path d="M90 4c-3.5 3.5-3.5 8.5 0 12 3.5-3.5 3.5-8.5 0-12z" fill="#5F7A61" fill-opacity="0.22" stroke="#5F7A61"/>
+            <circle cx="80" cy="10" r="1.3" fill="#D96B43" stroke="none"/>
+            <circle cx="100" cy="10" r="1.3" fill="#D96B43" stroke="none"/>
+            <line x1="108" y1="10" x2="172" y2="10" stroke="#E5A9A9" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Zero-Data Privacy Promise Card -->
+        <div class="bg-white rounded-2xl p-4 border border-line shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold text-espresso">Zero-Data Privacy Notice</h3>
+            <span class="text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sageWash text-sage font-semibold border border-sage/35">Always On</span>
+          </div>
+          <ul class="space-y-2 text-xs text-espresso/90 leading-relaxed">
+            <li class="flex items-start gap-2">
+              <span class="text-sage font-bold mt-0.5">&bull;</span>
+              <span><strong>No sign-ups or accounts:</strong> No email, phone number, real name, or location is ever requested.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-sunset font-bold mt-0.5">&bull;</span>
+              <span><strong>Local-only journal:</strong> Stored strictly inside your own device browser (<code class="text-[10px] bg-peach/70 text-espresso px-1 py-0.5 rounded">localStorage</code>). We cannot see or recover it. Use <em>Clear Journal</em> anytime if you share a phone.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose font-bold mt-0.5">&bull;</span>
+              <span><strong>No cookies or tracking:</strong> Zero ads, zero analytics, and zero server tracking.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 5-Rule Community Safety Guidelines -->
+        <div class="bg-blushWash rounded-2xl p-4 border border-blush/55 space-y-2.5">
+          <h3 class="font-serif text-xl font-bold text-espresso">5-Rule Community Guidelines</h3>
+          <ol class="space-y-1.5 text-xs text-espresso/90 leading-relaxed list-decimal list-inside">
+            <li><strong>Pen name or blank:</strong> Leave blank to post as <em>&ldquo;A Sister.&rdquo;</em></li>
+            <li><strong>Remove identifying details:</strong> No real names, workplaces, schools, church names, addresses, or exact dates.</li>
+            <li><strong>No revenge posts:</strong> Do not name or shame private individuals.</li>
+            <li><strong>Reflective, not graphic:</strong> Honesty is welcome without explicit or graphic descriptions.</li>
+            <li><strong>Remove anytime:</strong> Your device stores your posts locally—edit or clear whenever you need.</li>
+          </ol>
+        </div>
+
+        <!-- Local Support Contacts -->
+        <div class="bg-white rounded-2xl p-4 border border-sage/35 shadow-sm space-y-2">
+          <h3 class="font-serif text-lg font-bold text-espresso">Free, Confidential Support in Zimbabwe</h3>
+          <div class="rounded-xl bg-sageWash/80 border border-sage/25 p-3 space-y-1 text-xs">
+            <p class="font-semibold text-sage">Musasa Project — GBV Helpline</p>
+            <p class="text-espresso/90">Econet: <strong>08080074</strong> | NetOne: <strong>08010074</strong> &middot; Text: <strong>0775442300</strong></p>
+          </div>
+          <div class="rounded-xl bg-peach/65 border border-sunset/25 p-3 space-y-1 text-xs">
+            <p class="font-semibold text-clay">Childline Zimbabwe</p>
+            <p class="text-espresso/90">Freephone: <strong>116</strong> &middot; WhatsApp: <strong>+263 719 116 116</strong></p>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary Navigation Buttons -->
+        <div class="space-y-2.5 pt-1">
+          <button type="button" data-goto="library" class="goto-btn w-full py-3.5 px-4 rounded-2xl bg-sunset text-cream text-xs font-semibold tracking-wide shadow-md hover:bg-clay transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+            <span>Enter Mukadzi — Explore Library &amp; Stories</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="button" data-goto="vision" class="goto-btn w-full py-3 px-4 rounded-2xl bg-peach/70 border border-sunset/35 text-espresso text-xs font-semibold tracking-wide hover:border-sunset transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+            <span class="font-serif italic text-base leading-none">Why Mukadzi?</span>
+            <span class="text-sunset">&rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================== TAB 2: LIBRARY ======================== -->
+      <section id="panel-library" class="tab-panel space-y-5">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.18em] text-sunset font-semibold">Free Forever &middot; Low Data</span>
+          <h2 class="font-serif text-2xl font-bold text-espresso mt-0.5">The Unlearning Library</h2>
+          <p class="text-xs text-muted mt-1 leading-relaxed">Three launch essays, guided reflections, and copyable boundary lines.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="library-filter-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"></div>
+
+        <!-- Essays List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[11px] uppercase tracking-wider font-semibold text-muted">Launch Essays</h3>
+            <span id="library-count-label" class="text-[10px] text-muted">3 essays</span>
+          </div>
+          <div id="library-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Delicate Botanical Line-Art Divider -->
+        <div class="flex items-center justify-center pt-1" aria-hidden="true">
+          <svg class="w-44 h-5" viewBox="0 0 180 20" fill="none" stroke-width="1" stroke-linecap="round">
+            <line x1="8" y1="10" x2="70" y2="10" stroke="#E5A9A9" opacity="0.8"/>
+            <path d="M78 10c4-4 8-4 12 0-4 4-8 4-12 0z" fill="#5F7A61" fill-opacity="0.22" stroke="#5F7A61"/>
+            <path d="M90 10c4-4 8-4 12 0-4 4-8 4-12 0z" fill="#D96B43" fill-opacity="0.22" stroke="#D96B43"/>
+            <line x1="110" y1="10" x2="172" y2="10" stroke="#E5A9A9" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Pocket Phrases Deck -->
+        <div class="space-y-2.5 pt-1">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.16em] text-sunset font-semibold">One-Tap Copy</span>
+            <h3 class="font-serif text-xl font-bold text-espresso">Pocket Phrases Deck</h3>
+            <p class="text-[11px] text-muted leading-relaxed">Calm, firm sentences you can copy and keep in your notes.</p>
+          </div>
+          <div id="pocket-phrases-deck" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ======================== TAB 3: STORIES ======================== -->
+      <section id="panel-stories" class="tab-panel space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-espresso leading-tight">Real Stories</h2>
+            <p class="text-xs text-muted mt-1 leading-snug">Anonymous reflections spoken in our own words.</p>
+          </div>
+          <button type="button" id="open-share-story-btn" class="shrink-0 px-3 py-2 rounded-xl bg-sunset text-cream text-xs font-medium shadow-sm hover:bg-clay transition-colors">
+            + Share Anonymously
+          </button>
+        </div>
+
+        <!-- Chapter Filter Pills -->
+        <div id="story-chapter-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"></div>
+
+        <!-- Contextual Support Banner for Abuse & Survival -->
+        <div id="stories-abuse-banner" class="hidden rounded-xl bg-blushWash border border-rose/45 p-3 text-[11px] text-espresso leading-relaxed">
+          <p class="font-semibold text-clay mb-0.5">You deserve safety and quiet support.</p>
+          <p class="text-muted">Musasa Project: <strong class="text-espresso">08080074</strong> / Text <strong class="text-espresso">0775442300</strong> &middot; Childline Zimbabwe: <strong class="text-espresso">116</strong>.</p>
+        </div>
+
+        <!-- Stories Feed -->
+        <div id="stories-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ======================== TAB 4: JOURNAL ======================== -->
+      <section id="panel-journal" class="tab-panel space-y-4">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-espresso">Private Reflection Journal</h2>
+          <p class="text-xs text-muted mt-1 leading-relaxed">Saved strictly inside your own device browser. Never uploaded, never tracked.</p>
+        </div>
+
+        <!-- Manual Entry Form -->
+        <div class="bg-white rounded-2xl p-4 border border-line shadow-sm space-y-3">
+          <input
+            id="journal-title-input"
+            type="text"
+            placeholder="Optional title (e.g., Quiet check-in)"
+            class="w-full rounded-xl bg-cream border border-line px-3 py-2 text-xs text-espresso placeholder:text-muted/60 focus:outline-none focus:border-sunset"
+          />
+          <textarea
+            id="journal-input"
+            rows="4"
+            placeholder="Write freely without editing yourself..."
+            class="w-full rounded-xl bg-cream border border-line p-3 text-sm text-espresso placeholder:text-muted/60 focus:outline-none focus:border-sunset resize-none"
+          ></textarea>
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] text-muted">Stored locally on device</span>
+            <button type="button" id="save-journal-btn" class="px-4 py-2 rounded-xl bg-espresso text-cream text-xs font-medium hover:bg-sunset transition-colors">
+              Save Entry
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved Entries -->
+        <div class="space-y-2.5 pt-1">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[11px] uppercase tracking-wider font-semibold text-muted">Saved Entries (<span id="journal-count">0</span>)</h3>
+            <button type="button" id="open-clear-journal-btn" class="text-[11px] font-medium text-clay hover:underline">
+              Clear Journal
+            </button>
+          </div>
+          <div id="journal-entries-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ======================== TAB 5: VISION (WHY MUKADZI?) ======================== -->
+      <section id="panel-vision" class="tab-panel space-y-4">
+        <div class="vision-glow-header rounded-2xl px-2 py-2">
+          <span class="text-[10px] uppercase tracking-[0.18em] text-sunset font-semibold">Between Selfhood &amp; Lineage</span>
+          <h2 class="font-serif text-2xl font-bold text-espresso mt-0.5">Why Mukadzi?</h2>
+        </div>
+
+        <div class="editorial-glow-card text-cream rounded-2xl p-5 shadow-md space-y-3 border border-blush/40">
+          <h3 class="font-serif text-2xl font-bold text-peach leading-snug">Ever wondered what being a <em>mukadzi</em> is—just for yourself?</h3>
+          <p class="text-xs text-cream/90 leading-relaxed">
+            Whether you are single, married, a mother or not, dating, or navigating the family space: <strong>what do you want the word <em>mukadzi</em> to mean for you?</strong>
+          </p>
+          <p class="text-xs text-cream/85 leading-relaxed">
+            Should you have to shrink or change who you are inside to match what everyone else says a <em>mukadzi</em> should be or do? Should your life feel like an equation—<em>you</em> versus <em>what everyone expects of you</em>? Should you always have to negotiate your own truth simply because you are, or will be, a <em>mukadzi</em>?
+          </p>
+          <div class="pt-2 border-t border-blush/30">
+            <p class="text-xs text-cream/90 leading-relaxed">
+              We don&rsquo;t have a single definition to hand you. <strong>Mukadzi is not here to be the answer, or the end-all and be-all.</strong> It is simply a quiet corner for anyone searching for their own identity along the journey of being a <em>mukadzi</em>—built around honest questions, shared stories, and insights to help you find what rings true for <em>you</em>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Delicate Botanical Line-Art Divider -->
+        <div class="flex items-center justify-center py-0.5" aria-hidden="true">
+          <svg class="w-40 h-5" viewBox="0 0 180 20" fill="none" stroke-width="1" stroke-linecap="round">
+            <line x1="8" y1="10" x2="72" y2="10" stroke="#E5A9A9" opacity="0.8"/>
+            <path d="M90 4c-3.5 3.5-3.5 8.5 0 12 3.5-3.5 3.5-8.5 0-12z" fill="#5F7A61" fill-opacity="0.22" stroke="#5F7A61"/>
+            <circle cx="80" cy="10" r="1.3" fill="#D96B43" stroke="none"/>
+            <circle cx="100" cy="10" r="1.3" fill="#D96B43" stroke="none"/>
+            <line x1="108" y1="10" x2="172" y2="10" stroke="#E5A9A9" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- Future WhatsApp Extension Note -->
+        <div class="bg-sageWash rounded-2xl p-4 border border-sage/35 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold text-espresso">Future WhatsApp Extension</h3>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sage text-cream">Future Goal</span>
+          </div>
+          <p class="text-xs text-espresso/85 leading-relaxed">
+            A low-data WhatsApp extension sharing short prompts and pocket phrases for younger girls is a planned <strong>future goal</strong> to reach women where mobile data is most limited.
+          </p>
+        </div>
+
+        <button type="button" data-goto="library" class="goto-btn w-full py-3 rounded-2xl bg-peach/70 border border-sunset/35 hover:border-sunset text-xs font-semibold text-espresso transition-colors">
+          Explore the Unlearning Library &rarr;
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (5 Tabs) -->
+    <nav class="shrink-0 absolute bottom-0 left-0 right-0 bg-cream/95 backdrop-blur-md border-t border-line px-1.5 py-2 flex items-center justify-around z-30 sm:rounded-b-[38px]">
+      <button type="button" data-tab="safety" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-sunset bg-peach/65 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="text-[10px] font-medium">Safety</span>
+      </button>
+
+      <button type="button" data-tab="library" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-muted hover:text-espresso transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] font-medium">Library</span>
+      </button>
+
+      <button type="button" data-tab="stories" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-muted hover:text-espresso transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+        <span class="text-[10px] font-medium">Stories</span>
+      </button>
+
+      <button type="button" data-tab="journal" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-muted hover:text-espresso transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        <span class="text-[10px] font-medium">Journal</span>
+      </button>
+
+      <button type="button" data-tab="vision" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-muted hover:text-espresso transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/></svg>
+        <span class="text-[10px] font-medium">Vision</span>
+      </button>
+    </nav>
+
+    <!-- ======================== MODAL: ADD TO HOME SCREEN (SAFARI / IPHONE TIP) ======================== -->
+    <div id="install-modal" class="hidden absolute inset-0 bg-espresso/60 z-50 flex items-center justify-center p-5">
+      <div class="bg-cream w-full rounded-2xl p-5 shadow-2xl space-y-3 border border-line">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl logo-gradient-bg flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M40 16c-11 0-20 9-20 20 0 9.5 6.6 17.4 15.5 19.5-5.6-2.8-9.5-8.6-9.5-15.3 0-9.4 7.6-17 17-17 3.2 0 6.2.9 8.7 2.4C49 19.7 44.8 16 40 16z" fill="#FCF8F4" opacity="0.95"/>
+                <path d="M40 62V30" stroke="#FCF8F4" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M40 44c-6-2-10-7-10-13 5 1 9 5 10 13z" fill="#FCF8F4" opacity="0.9"/>
+                <path d="M40 40c6-2 10-7 10-13-5 1-9 5-10 13z" fill="#FCF8F4" opacity="0.8"/>
+                <circle cx="40" cy="25" r="2.5" fill="#FCF8F4"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-espresso">Save Mukadzi ZW</h3>
+          </div>
+          <button type="button" data-close="install-modal" class="close-modal text-muted text-xl leading-none px-1">&times;</button>
+        </div>
+        <p class="text-xs text-espresso/90 leading-relaxed">
+          Save the pink &amp; orange <strong>Mukadzi ZW</strong> icon right onto your phone&rsquo;s home screen for quiet, one-tap access:
+        </p>
+        <ol class="space-y-2 text-xs text-espresso bg-blushWash border border-blush/55 rounded-xl p-3.5 list-decimal list-inside">
+          <li>Tap the <strong>Share</strong> icon in your browser bar.</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        </ol>
+        <button type="button" data-close="install-modal" class="close-modal w-full py-2.5 rounded-xl bg-sunset text-cream text-xs font-semibold hover:bg-clay transition-colors">Got it</button>
+      </div>
+    </div>
+
+    <!-- ======================== MODAL: REGIONAL NOTE ======================== -->
+    <div id="regional-modal" class="hidden absolute inset-0 bg-espresso/60 z-50 flex items-center justify-center p-5">
+      <div class="bg-cream w-full rounded-2xl p-5 shadow-2xl space-y-3 border border-line">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-2xl font-bold text-espresso">Why &ldquo;Mukadzi&rdquo;?</h3>
+          <button type="button" data-close="regional-modal" class="close-modal text-muted text-xl leading-none px-1">&times;</button>
+        </div>
+        <p class="text-xs text-espresso/85 leading-relaxed">
+          In Shona, <strong>mukadzi</strong> is the everyday word for <em>woman</em> or <em>wife</em>. Naming this sanctuary <strong>Mukadzi ZW</strong> invites questions about what the word means from the inside—without handing down a rigid definition.
+        </p>
+        <button type="button" data-close="regional-modal" class="close-modal w-full py-2.5 rounded-xl bg-espresso text-cream text-xs font-medium mt-1">Close</button>
+      </div>
+    </div>
+
+    <!-- ======================== MODAL: ESSAY READER & 3-STEP REFLECTION ======================== -->
+    <div id="library-modal" class="hidden absolute inset-0 bg-espresso/60 z-50 flex items-end justify-center">
+      <div class="bg-cream w-full max-h-[88%] rounded-t-3xl p-5 overflow-y-auto no-scrollbar shadow-2xl space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="lib-modal-tag" class="text-[10px] uppercase tracking-widest text-sunset font-semibold"></span>
+            <h3 id="lib-modal-title" class="font-serif text-2xl font-bold text-espresso leading-tight mt-0.5"></h3>
+          </div>
+          <button type="button" id="close-library-modal" class="w-8 h-8 rounded-full bg-parchment text-espresso flex items-center justify-center shrink-0 text-lg">&times;</button>
+        </div>
+
+        <p id="lib-modal-body" class="text-sm text-espresso/90 leading-relaxed whitespace-pre-wrap"></p>
+
+        <div class="bg-peach/55 rounded-xl p-3.5 border border-sunset/35 space-y-2">
+          <span class="text-[10px] uppercase tracking-wider font-semibold text-clay">Pocket Phrase</span>
+          <p id="lib-modal-phrase" class="font-serif text-lg italic text-espresso leading-snug"></p>
+          <button type="button" id="lib-modal-copy-btn" class="w-full py-2 rounded-lg bg-espresso text-cream text-xs font-medium hover:bg-sunset transition-colors">
+            Copy Pocket Phrase
+          </button>
+        </div>
+
+        <!-- Collapsible Interactive 3-Step Reflection Flow -->
+        <div class="bg-white rounded-xl border border-line overflow-hidden">
+          <button type="button" id="lib-reflection-toggle" aria-expanded="false" class="w-full flex items-center justify-between gap-2 px-3.5 py-3 text-left hover:bg-parchment/60 transition-colors">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-clay">Reflection Question</span>
+              <span class="text-[10px] text-muted italic">&middot; Tap to write</span>
+            </div>
+            <svg id="lib-reflection-chevron" class="w-4 h-4 text-clay transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <div id="lib-reflection-panel" class="hidden px-3.5 pb-3.5 pt-1 space-y-3 border-t border-line/70">
+            <div class="flex items-center justify-between pt-1">
+              <span id="lib-reflection-step-label" class="text-[10px] uppercase tracking-wider font-semibold text-sunset">Step 1 of 3</span>
+              <span class="text-[10px] text-muted">Private &middot; Device only</span>
+            </div>
+
+            <!-- STEP 1 -->
+            <div id="lib-reflection-step-1" class="space-y-2.5">
+              <p id="lib-modal-reflection" class="text-xs text-espresso/90 italic leading-relaxed"></p>
+              <textarea id="lib-reflection-input" rows="3" placeholder="Write your reflection here..." class="w-full rounded-xl bg-cream border border-line p-3 text-xs text-espresso placeholder:text-muted/60 focus:outline-none focus:border-sunset resize-none leading-relaxed"></textarea>
+              <p class="text-[11px] font-serif italic text-clay/90 leading-snug">
+                Remember: you always have the power to be the mukadzi you choose to be, and the potential to become who you want to be.
+              </p>
+              <div class="flex justify-end">
+                <button type="button" id="lib-reflection-next-1" class="px-4 py-2 rounded-lg bg-espresso text-cream text-xs font-medium hover:bg-sunset transition-colors">
+                  Continue &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="lib-reflection-step-2" class="hidden space-y-2.5">
+              <p class="text-xs font-medium text-espresso leading-relaxed">How did it make you feel?</p>
+              <textarea id="lib-reflection-feel-input" rows="3" placeholder="Name the feeling honestly — tired, angry, relieved, small, proud..." class="w-full rounded-xl bg-cream border border-line p-3 text-xs text-espresso placeholder:text-muted/60 focus:outline-none focus:border-sunset resize-none leading-relaxed"></textarea>
+              <p class="text-[11px] font-serif italic text-clay/90 leading-snug">
+                Remember: you always have the power to be the mukadzi you choose to be, and the potential to become who you want to be.
+              </p>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" id="lib-reflection-back-2" class="text-[11px] font-medium text-muted hover:text-espresso underline">&larr; Back</button>
+                <button type="button" id="lib-reflection-next-2" class="px-4 py-2 rounded-lg bg-espresso text-cream text-xs font-medium hover:bg-sunset transition-colors">
+                  Continue &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div id="lib-reflection-step-3" class="hidden space-y-3">
+              <p class="text-xs font-medium text-espresso leading-relaxed">Are you happy with this?</p>
+              <div class="flex gap-2">
+                <button type="button" id="lib-reflection-happy-yes" class="flex-1 py-2 rounded-xl bg-white border border-line text-espresso text-xs font-semibold hover:border-sage transition-colors">Yes</button>
+                <button type="button" id="lib-reflection-happy-no" class="flex-1 py-2 rounded-xl bg-white border border-line text-espresso text-xs font-semibold hover:border-rose transition-colors">No</button>
+              </div>
+
+              <div id="lib-reflection-yes-msg" class="hidden rounded-xl bg-sageWash border border-sage/40 p-3 text-xs text-espresso leading-relaxed space-y-1.5">
+                <p>Hold on to that. You&rsquo;re trusting your own voice—keep honoring what feels right for you.</p>
+                <p class="text-[11px] font-serif italic text-sage">Remember: you always have the power to be the mukadzi you choose to be, and the potential to become who you want to be.</p>
+              </div>
+
+              <div id="lib-reflection-no-box" class="hidden space-y-2.5">
+                <div class="rounded-xl bg-blushWash border border-blush p-3 text-xs text-espresso leading-relaxed">
+                  That&rsquo;s completely okay. Noticing what doesn&rsquo;t feel right is already a quiet form of honesty. You always have it in you to be true to yourself.
+                </div>
+                <div class="space-y-1">
+                  <label for="lib-reflection-change-input" class="block text-[10px] uppercase tracking-wider font-semibold text-clay">How would you like to change this?</label>
+                  <textarea id="lib-reflection-change-input" rows="3" placeholder="One small shift, sentence, or boundary you would like to try..." class="w-full rounded-xl bg-cream border border-line p-3 text-xs text-espresso placeholder:text-muted/60 focus:outline-none focus:border-sunset resize-none leading-relaxed"></textarea>
+                </div>
+                <p class="text-[11px] font-serif italic text-clay/90 leading-snug">
+                  Remember: you always have the power to be the mukadzi you choose to be, and the potential to become who you want to be.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" id="lib-reflection-back-3" class="text-[11px] font-medium text-muted hover:text-espresso underline">&larr; Back</button>
+                <button type="button" id="lib-reflection-save-btn" class="hidden px-3.5 py-2 rounded-lg bg-sunset text-cream text-xs font-medium hover:bg-clay transition-colors shrink-0">
+                  Save Full Reflection to Journal
+                </button>
+              </div>
+            </div>
+
+            <!-- Saved Banner -->
+            <div id="lib-reflection-feedback" class="hidden rounded-lg bg-sageWash border border-sage/40 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-espresso">
+              <span class="font-medium text-sage">Saved to your Journal</span>
+              <button type="button" id="lib-reflection-goto-journal" class="font-semibold underline text-espresso hover:text-sunset shrink-0">Open Journal &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== MODAL: STORY READER ======================== -->
+    <div id="story-reader-modal" class="hidden absolute inset-0 bg-espresso/60 z-50 flex items-end justify-center">
+      <div class="bg-cream w-full max-h-[86%] rounded-t-3xl p-5 overflow-y-auto no-scrollbar shadow-2xl space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span id="sr-chapter" class="text-[10px] uppercase tracking-widest text-sunset font-semibold"></span>
+            <h3 id="sr-title" class="font-serif text-2xl font-bold text-espresso leading-tight mt-1"></h3>
+            <p id="sr-author" class="text-[11px] text-muted italic mt-1"></p>
+          </div>
+          <button type="button" data-close="story-reader-modal" class="close-modal w-8 h-8 rounded-full bg-parchment text-espresso flex items-center justify-center shrink-0 text-lg">&times;</button>
+        </div>
+        <div id="sr-cw" class="hidden rounded-xl bg-blushWash border border-blush px-3 py-2 text-[11px] text-clay font-medium"></div>
+        <div id="sr-body" class="text-sm text-espresso/90 leading-relaxed whitespace-pre-wrap"></div>
+        <div class="pt-3 border-t border-line flex items-center justify-between gap-3">
+          <button type="button" id="sr-strength-btn" class="px-4 py-2.5 rounded-xl bg-sageWash border border-sage/35 hover:border-sage text-xs font-medium text-sage transition-colors">
+            Send Strength (<span id="sr-strength-count">0</span>)
+          </button>
+          <button type="button" data-close="story-reader-modal" class="close-modal px-4 py-2.5 rounded-xl bg-espresso text-cream text-xs font-medium">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================== MODAL: SHARE STORY ======================== -->
+    <div id="share-story-modal" class="hidden absolute inset-0 bg-espresso/60 z-50 flex items-end justify-center">
+      <div class="bg-cream w-full max-h-[90%] rounded-t-3xl p-5 overflow-y-auto no-scrollbar shadow-2xl space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-sunset font-semibold">Anonymous by Default</span>
+            <h3 class="font-serif text-2xl font-bold text-espresso leading-tight mt-0.5">Share Your Story</h3>
+          </div>
+          <button type="button" data-close="share-story-modal" class="close-modal w-8 h-8 rounded-full bg-parchment text-espresso flex items-center justify-center shrink-0 text-lg">&times;</button>
+        </div>
+
+        <form id="share-story-form" class="space-y-3">
+          <div>
+            <label for="story-penname" class="block text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Pen Name (Optional)</label>
+            <input id="story-penname" type="text" placeholder="Leave blank to post as &ldquo;A Sister&rdquo;" class="w-full rounded-xl bg-white border border-line px-3 py-2.5 text-xs text-espresso focus:outline-none focus:border-sunset" />
+          </div>
+          <div>
+            <label for="story-chapter-select" class="block text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Chapter</label>
+            <select id="story-chapter-select" class="w-full rounded-xl bg-white border border-line px-3 py-2.5 text-xs text-espresso focus:outline-none focus:border-sunset"></select>
+          </div>
+          <div>
+            <label for="story-title-input" class="block text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Short Title (Optional)</label>
+            <input id="story-title-input" type="text" placeholder="e.g., The day I spoke calmly" class="w-full rounded-xl bg-white border border-line px-3 py-2.5 text-xs text-espresso focus:outline-none focus:border-sunset" />
+          </div>
+          <div>
+            <label for="story-body-input" class="block text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Your Story</label>
+            <textarea id="story-body-input" rows="4" required placeholder="Speak in your own words..." class="w-full rounded-xl bg-white border border-line p-3 text-xs text-espresso focus:outline-none focus:border-sunset resize-none leading-relaxed"></textarea>
+          </div>
+          <label class="flex items-start gap-2 bg-white rounded-xl p-3 border border-line cursor-pointer">
+            <input id="story-cw-check" type="checkbox" class="mt-0.5 accent-sunset" />
+            <span class="text-[11px] text-espresso leading-snug">Add soft content-warning blur cover</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-sunset text-cream text-xs font-semibold hover:bg-clay transition-colors">
+            Post Anonymously
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================== MODAL: CLEAR JOURNAL CONFIRM ======================== -->
+    <div id="clear-journal-modal" class="hidden absolute inset-0 bg-espresso/60 z-50 flex items-center justify-center p-5">
+      <div class="bg-cream w-full rounded-2xl p-5 shadow-2xl space-y-3 border border-line">
+        <h3 class="font-serif text-xl font-bold text-espresso">Clear All Journal Entries?</h3>
+        <p class="text-xs text-muted leading-relaxed">This permanently deletes all reflections saved on this device browser—helpful if you share your phone.</p>
+        <div class="flex gap-2 pt-1">
+          <button type="button" data-close="clear-journal-modal" class="close-modal flex-1 py-2.5 rounded-xl bg-white border border-line text-espresso text-xs font-medium">Cancel</button>
+          <button type="button" id="confirm-clear-journal-btn" class="flex-1 py-2.5 rounded-xl bg-sunset text-cream text-xs font-medium">Clear All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 absolute bottom-20 left-1/2 -translate-x-1/2 bg-espresso text-cream text-xs font-medium px-4 py-2 rounded-full shadow-lg z-50 whitespace-nowrap max-w-[90%] truncate">
+      Done
+    </div>
+
+  </div>
+
+  <!-- ======================== JAVASCRIPT (CLEAN DOMContentLoaded BINDINGS) ======================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_JOURNAL = 'mukadzi_zw_journal_v1';
+      const STORAGE_STORIES = 'mukadzi_zw_stories_v1';
+
+      const libraryCategories = ['All', 'Selfhood & Lineage', 'Boundaries', 'Unlearning'];
+
+      const libraryEssays = [
+        {
+          id: 'between-who-you-are',
+          category: 'Selfhood & Lineage',
+          duration: '3 min read',
+          title: 'Between Who You Are and What They Expect',
+          body: [
+            'How many times has it quietly come into your mind that someone—or some people—already decided who you have to be, with a description already waiting for you?',
+            'You were going to be polite. You were going to be patient. You were going to hold the family together, swallow the uncomfortable comment at the table, and know or learn how to handle things with respect. Most of us didn\'t even notice the moment those descriptions stopped being suggestions and started feeling like rules.',
+            'That is the quiet exhaustion of living between selfhood and lineage.',
+            'Lineage can be the place where we stand today, connecting those who came before us, and those who will come in the future. Lineage isn\'t all bad—it gives us our names, our humor, our language, and the women who survived so we could be here. You don\'t have to throw your whole heritage away just to breathe. The trouble starts when the only way you\'re allowed to belong is by shrinking the parts of you that don\'t fit the script.',
+            'Being a mukadzi on your own terms doesn\'t mean declaring war on everyone who raised you. It just means pausing long enough to ask: Do I actually agree with this, or am I just afraid of what people will say if I don\'t?',
+            'You are allowed to love where you come from and still choose a different shape for your own life.'
+          ].join('\n\n'),
+          phrase: 'I respect our family, and I am still going to make the choice that is right for me.',
+          reflection: 'What is one expectation you\'ve been carrying simply because it was handed to you—not because you actually believe in it?'
+        },
+        {
+          id: 'respect-is-not-silence',
+          category: 'Boundaries',
+          duration: '3 min read',
+          title: 'Respect Is Not Silence',
+          body: [
+            'How many men and women have told you since childhood that a \'good mukadzi\' doesn\'t talk back—even when someone is crossing a line?',
+            'Have you ever stopped and wondered why this statement is also told to children? \'A good child doesn\'t talk back.\'',
+            'Isn\'t that something to think about? Is there something similar between how children and a mukadzi are treated? Is it okay or fair that they should be treated the same way? Why does our society allow and encourage this?',
+            'As women, we get very good at smiling through comments about our behavior, bodies, our weight, our age, or when we\'re getting married. We let relatives and society dictate how we spend our money or how much time we owe them. We tell ourselves that staying quiet is hunhu, or respect, or keeping the peace.',
+            'Let us look closely at what silence actually protects. Does not talking back like a child protect you? How much protection does it give the person who crosses the line?',
+            'Setting a boundary isn\'t shouting, swearing, or disrespecting an elder. A boundary is just the calm line where you stop abandoning yourself to keep a room pleasant. You can keep your voice steady, keep your words short, and still refuse to be walked over.',
+            'Some people will call you \'difficult\' or \'changed\' the first time you do it. That doesn\'t mean you were rude—it just means they were used to you saying yes when you meant no.'
+          ].join('\n\n'),
+          phrase: 'I hear you, and I\'m not comfortable with that.',
+          reflection: 'Think of the last time you stayed quiet to keep the peace. What is one calm sentence you wish you had used instead?'
+        },
+        {
+          id: 'red-flags-culture',
+          category: 'Unlearning',
+          duration: '4 min read',
+          title: 'The Red Flags We Call \'Culture\'',
+          body: [
+            'Not every manipulation tactic arrives looking like a villain. In our communities, control often wears polite, familiar clothes—sometimes it sounds like \'love,\' sometimes like \'tradition,\' and sometimes like \'I\'m only doing this for you.\'',
+            'When you start paying attention, you begin to notice the same few lines showing up over and over again:',
+            '• \'I never said that\' — making you doubt your own memory until you stop trusting yourself.\n• \'Stop being dramatic\' — shrinking a real hurt so you feel foolish for bringing it up.\n• \'If you loved me / this family, you would…\' — turning guilt into a leash.\n• \'You\'re lucky anyone puts up with you\' — chipping away at your confidence until staying feels safer than leaving.',
+            'None of that is culture. Culture is language, music, shared meals, and looking out for one another. Controlling someone through shame, money, or silence is just control—no matter whose mouth it comes out of.',
+            'You don\'t need a courtroom\'s worth of proof to know something feels wrong. If a dynamic constantly leaves you smaller, quieter, or afraid to ask a simple question, that feeling is information worth listening to.'
+          ].join('\n\n'),
+          phrase: 'I know what I heard, and I don\'t accept being spoken to like that.',
+          reflection: 'Which familiar phrase have you heard used to excuse behavior that actually hurt you?'
+        }
+      ];
+
+      const pocketPhrasesDeck = [
+        {
+          context: 'Selfhood & Lineage',
+          phrase: 'I respect our family, and I am still going to make the choice that is right for me.',
+          note: 'From Essay 1 — loving where you come from while choosing your own shape.'
+        },
+        {
+          context: 'Boundaries',
+          phrase: 'I hear you, and I\'m not comfortable with that.',
+          note: 'From Essay 2 — calm, steady, and zero arguing.'
+        },
+        {
+          context: 'Unlearning Control',
+          phrase: 'I know what I heard, and I don\'t accept being spoken to like that.',
+          note: 'From Essay 3 — trusting your own memory.'
+        }
+      ];
+
+      const storyChapters = ['Roora & Marriage', 'Family & Voice', 'Abuse & Survival', 'Becoming'];
+
+      const seedStories = [
+        {
+          id: 's1',
+          chapter: 'Roora & Marriage',
+          title: 'The room spoke about me, not to me',
+          author: 'K. — Harare',
+          body: 'During my roora, I felt proud of my parents and overwhelmed at the same time. Everyone negotiated around me while I sat quietly trying to look composed. Afterward, I told my husband gently: "I honoured the day, now let us build a marriage where my voice is in the centre of the room."',
+          hasCW: false,
+          strength: 41,
+          createdAt: '3 days ago'
+        },
+        {
+          id: 's2',
+          chapter: 'Family & Voice',
+          title: 'Answering an uncle without raising my voice',
+          author: 'T.',
+          body: 'An uncle laughed and asked why I was "too educated to find a husband." This time I stayed calm and said, "Sekuru, I am not asking for advice on my timeline. Let us enjoy the food." For the first time, I did not swallow my dignity to keep them comfortable.',
+          hasCW: false,
+          strength: 52,
+          createdAt: '5 days ago'
+        },
+        {
+          id: 's3',
+          chapter: 'Abuse & Survival',
+          title: 'The afternoon I stopped apologizing for breathing',
+          author: 'A Sister',
+          body: 'Every small mistake ended with him calling me ungrateful and reminding me of everything he paid for. Writing down what was actually said right after an argument reminded me I was not crazy—I was being worn down. I left quietly with my sister\'s help.',
+          hasCW: true,
+          strength: 64,
+          createdAt: '1 week ago'
+        },
+        {
+          id: 's4',
+          chapter: 'Becoming',
+          title: 'Learning late is still learning',
+          author: 'M.',
+          body: 'When money ran dry I left college and carried quiet shame for years. At 27 I started short online courses on Wi-Fi bundles late at night. My path is not linear, but it is finally mine.',
+          hasCW: false,
+          strength: 38,
+          createdAt: '1 week ago'
+        }
+      ];
+
+      let activeLibraryCategory = 'All';
+      let activeChapter = 'All';
+      let currentEssay = null;
+      let reflectionHappyChoice = '';
+      let deferredInstallPrompt = null;
+      let toastTimer = null;
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('opacity-100', 'translate-y-0');
+          el.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      function copyText(text, btnEl) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied to clipboard!');
+          if (btnEl) {
+            const orig = btnEl.textContent;
+            btnEl.textContent = 'Copied!';
+            setTimeout(function () {
+              btnEl.textContent = orig;
+            }, 1500);
+          }
+        } catch (err) {
+          showToast('Ready to copy.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach(function (panel) {
+          panel.classList.remove('active');
+        });
+        const target = document.getElementById('panel-' + tabName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          if (btn.dataset.tab === tabName) {
+            btn.classList.add('text-sunset', 'bg-peach/65');
+            btn.classList.remove('text-muted');
+          } else {
+            btn.classList.remove('text-sunset', 'bg-peach/65');
+            btn.classList.add('text-muted');
+          }
+        });
+        document.getElementById('main-scroll').scrollTop = 0;
+      }
+
+      // PWA Install Prompt Handling (Android/Chrome + iPhone Safari Fallback)
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+
+      document.getElementById('install-pwa-btn').addEventListener('click', function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(function () {
+            deferredInstallPrompt = null;
+          });
+        } else {
+          document.getElementById('install-modal').classList.remove('hidden');
+        }
+      });
+
+      // Global Navigation & Modal Bindings
+      document.querySelectorAll('.nav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      document.querySelectorAll('.goto-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.goto);
+        });
+      });
+
+      document.getElementById('regional-btn').addEventListener('click', function () {
+        document.getElementById('regional-modal').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.close-modal').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const modal = document.getElementById(btn.dataset.close);
+          if (modal) modal.classList.add('hidden');
+        });
+      });
+
+      document.getElementById('close-library-modal').addEventListener('click', function () {
+        document.getElementById('library-modal').classList.add('hidden');
+      });
+
+      // ================= REFLECTION 3-STEP FLOW =================
+      function showReflectionStep(step) {
+        document.getElementById('lib-reflection-step-1').classList.toggle('hidden', step !== 1);
+        document.getElementById('lib-reflection-step-2').classList.toggle('hidden', step !== 2);
+        document.getElementById('lib-reflection-step-3').classList.toggle('hidden', step !== 3);
+        document.getElementById('lib-reflection-step-label').textContent = 'Step ' + step + ' of 3';
+      }
+
+      function resetReflectionFlow() {
+        reflectionHappyChoice = '';
+        document.getElementById('lib-reflection-input').value = '';
+        document.getElementById('lib-reflection-feel-input').value = '';
+        document.getElementById('lib-reflection-change-input').value = '';
+        document.getElementById('lib-reflection-yes-msg').classList.add('hidden');
+        document.getElementById('lib-reflection-no-box').classList.add('hidden');
+        document.getElementById('lib-reflection-save-btn').classList.add('hidden');
+
+        document.getElementById('lib-reflection-happy-yes').className = 'flex-1 py-2 rounded-xl bg-white border border-line text-espresso text-xs font-semibold hover:border-sage transition-colors';
+        document.getElementById('lib-reflection-happy-no').className = 'flex-1 py-2 rounded-xl bg-white border border-line text-espresso text-xs font-semibold hover:border-rose transition-colors';
+        showReflectionStep(1);
+      }
+
+      document.getElementById('lib-reflection-toggle').addEventListener('click', function () {
+        const panel = document.getElementById('lib-reflection-panel');
+        const chevron = document.getElementById('lib-reflection-chevron');
+        const isHidden = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !isHidden);
+        this.setAttribute('aria-expanded', String(isHidden));
+        chevron.classList.toggle('rotate-180', isHidden);
+        if (isHidden) document.getElementById('lib-reflection-input').focus();
+      });
+
+      document.getElementById('lib-reflection-next-1').addEventListener('click', function () {
+        if (!document.getElementById('lib-reflection-input').value.trim()) {
+          showToast('Write a line or two first.');
+          return;
+        }
+        document.getElementById('lib-reflection-feedback').classList.add('hidden');
+        showReflectionStep(2);
+        document.getElementById('lib-reflection-feel-input').focus();
+      });
+
+      document.getElementById('lib-reflection-back-2').addEventListener('click', function () {
+        showReflectionStep(1);
+      });
+
+      document.getElementById('lib-reflection-next-2').addEventListener('click', function () {
+        if (!document.getElementById('lib-reflection-feel-input').value.trim()) {
+          showToast('Share how it made you feel first.');
+          return;
+        }
+        showReflectionStep(3);
+      });
+
+      document.getElementById('lib-reflection-back-3').addEventListener('click', function () {
+        showReflectionStep(2);
+      });
+
+      document.getElementById('lib-reflection-happy-yes').addEventListener('click', function () {
+        reflectionHappyChoice = 'Yes';
+        this.className = 'flex-1 py-2 rounded-xl bg-sage border border-sage text-cream text-xs font-semibold transition-colors';
+        document.getElementById('lib-reflection-happy-no').className = 'flex-1 py-2 rounded-xl bg-white border border-line text-espresso text-xs font-semibold hover:border-rose transition-colors';
+        document.getElementById('lib-reflection-yes-msg').classList.remove('hidden');
+        document.getElementById('lib-reflection-no-box').classList.add('hidden');
+        document.getElementById('lib-reflection-save-btn').classList.remove('hidden');
+      });
+
+      document.getElementById('lib-reflection-happy-no').addEventListener('click', function () {
+        reflectionHappyChoice = 'No';
+        this.className = 'flex-1 py-2 rounded-xl bg-rose border border-rose text-cream text-xs font-semibold transition-colors';
+        document.getElementById('lib-reflection-happy-yes').className = 'flex-1 py-2 rounded-xl bg-white border border-line text-espresso text-xs font-semibold hover:border-sage transition-colors';
+        document.getElementById('lib-reflection-yes-msg').classList.add('hidden');
+        document.getElementById('lib-reflection-no-box').classList.remove('hidden');
+        document.getElementById('lib-reflection-save-btn').classList.remove('hidden');
+        document.getElementById('lib-reflection-change-input').focus();
+      });
+
+      document.getElementById('lib-reflection-save-btn').addEventListener('click', function () {
+        const answer = document.getElementById('lib-reflection-input').value.trim();
+        const feeling = document.getElementById('lib-reflection-feel-input').value.trim();
+        const changeNote = document.getElementById('lib-reflection-change-input').value.trim();
+        if (!answer || !feeling || !reflectionHappyChoice) {
+          showToast('Complete the check-in first.');
+          return;
+        }
+        const essayTitle = currentEssay ? currentEssay.title : 'Essay Reflection';
+        const question = currentEssay ? currentEssay.reflection : '';
+        const parts = [];
+        if (question) parts.push('Q: ' + question);
+        parts.push('Reflection: ' + answer);
+        parts.push('How it made me feel: ' + feeling);
+        parts.push('Happy with this?: ' + reflectionHappyChoice);
+        if (reflectionHappyChoice === 'No' && changeNote) {
+          parts.push('How I would like to change this: ' + changeNote);
+        }
+        parts.push('Remember: you always have the power to be the mukadzi you choose to be, and the potential to become who you want to be.');
+
+        const list = loadJournal();
+        list.unshift({
+          id: 'j-' + Date.now(),
+          label: 'Reflection · ' + essayTitle,
+          text: parts.join('\n\n'),
+          date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        });
+        saveJournal(list);
+        resetReflectionFlow();
+        renderJournal();
+        document.getElementById('lib-reflection-feedback').classList.remove('hidden');
+        showToast('Saved to your Journal.');
+      });
+
+      document.getElementById('lib-reflection-goto-journal').addEventListener('click', function () {
+        document.getElementById('library-modal').classList.add('hidden');
+        switchTab('journal');
+      });
+
+      // ================= LIBRARY =================
+      function getEssayIconSvg(category) {
+        if (category === 'Selfhood & Lineage') {
+          return '<svg class="w-4 h-4 text-sage shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M12 10c-4 0-7-3-7-6 3 0 6 2 7 6z"/><path d="M12 14c4 0 7-3 7-6-3 0-6 2-7 6z"/><path d="M8 21c1.5-2 2.8-3 4-3s2.5 1 4 3"/></svg>';
+        }
+        if (category === 'Boundaries') {
+          return '<svg class="w-4 h-4 text-rose shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M7.5 12.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0"/></svg>';
+        }
+        return '<svg class="w-4 h-4 text-sunset shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v2"/></svg>';
+      }
+
+      function renderLibraryFilters() {
+        const box = document.getElementById('library-filter-pills');
+        box.innerHTML = libraryCategories.map(function (cat) {
+          const cls = cat === activeLibraryCategory
+            ? 'bg-sunset text-cream shadow-sm'
+            : 'bg-white border border-line text-muted hover:text-espresso hover:border-blush';
+          return '<button type="button" data-cat="' + esc(cat) + '" class="lib-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium ' + cls + '">' + esc(cat) + '</button>';
+        }).join('');
+
+        box.querySelectorAll('.lib-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeLibraryCategory = btn.dataset.cat;
+            renderLibraryFilters();
+            renderLibrary();
+          });
+        });
+      }
+
+      function renderLibrary() {
+        const items = libraryEssays.filter(function (item) {
+          return activeLibraryCategory === 'All' || item.category === activeLibraryCategory;
+        });
+        document.getElementById('library-count-label').textContent = items.length + (items.length === 1 ? ' essay' : ' essays');
+        const box = document.getElementById('library-list');
+
+        box.innerHTML = items.map(function (item) {
+          const preview = item.body.split('\n\n')[0];
+          return (
+            '<button type="button" data-essay="' + esc(item.id) + '" class="essay-card w-full text-left bg-white rounded-2xl p-4 border border-line hover:border-sunset transition-all shadow-sm space-y-1.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1.5 min-w-0">' +
+                  getEssayIconSvg(item.category) +
+                  '<span class="text-[10px] font-semibold uppercase tracking-wider text-clay truncate">' + esc(item.category) + '</span>' +
+                '</div>' +
+                '<span class="shrink-0 text-[10px] font-medium text-espresso bg-parchment border border-line px-2 py-0.5 rounded-full">' + esc(item.duration) + '</span>' +
+              '</div>' +
+              '<h3 class="font-serif text-xl font-bold text-espresso leading-snug">' + esc(item.title) + '</h3>' +
+              '<p class="text-xs text-muted leading-relaxed line-clamp-2">' + esc(preview) + '</p>' +
+            '</button>'
+          );
+        }).join('');
+
+        box.querySelectorAll('.essay-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const item = libraryEssays.find(function (e) { return e.id === card.dataset.essay; });
+            if (!item) return;
+            currentEssay = item;
+            document.getElementById('lib-modal-tag').textContent = item.category + ' · ' + item.duration;
+            document.getElementById('lib-modal-title').textContent = item.title;
+            document.getElementById('lib-modal-body').textContent = item.body;
+            document.getElementById('lib-modal-phrase').textContent = '“' + item.phrase + '”';
+            document.getElementById('lib-modal-reflection').textContent = item.reflection;
+
+            document.getElementById('lib-reflection-panel').classList.add('hidden');
+            document.getElementById('lib-reflection-toggle').setAttribute('aria-expanded', 'false');
+            document.getElementById('lib-reflection-chevron').classList.remove('rotate-180');
+            resetReflectionFlow();
+            document.getElementById('lib-reflection-feedback').classList.add('hidden');
+
+            const copyBtn = document.getElementById('lib-modal-copy-btn');
+            copyBtn.onclick = function () {
+              copyText(item.phrase, copyBtn);
+            };
+            document.getElementById('library-modal').classList.remove('hidden');
+          });
+        });
+      }
+
+      function renderPocketPhrasesDeck() {
+        const box = document.getElementById('pocket-phrases-deck');
+        const styles = [
+          'bg-sageWash border-sage/35',
+          'bg-blushWash border-blush/55',
+          'bg-peach/60 border-sunset/30'
+        ];
+        box.innerHTML = pocketPhrasesDeck.map(function (p, i) {
+          return (
+            '<div class="rounded-2xl p-4 border space-y-2 ' + styles[i % styles.length] + '">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-[10px] font-semibold uppercase tracking-wider text-espresso/80">' + esc(p.context) + '</span>' +
+                '<button type="button" data-copy-idx="' + i + '" class="deck-copy-btn px-2.5 py-1 rounded-lg bg-espresso text-cream text-[10px] font-medium hover:bg-sunset transition-colors">Copy</button>' +
+              '</div>' +
+              '<p class="font-serif text-lg italic text-espresso leading-snug">“' + esc(p.phrase) + '”</p>' +
+              '<p class="text-[11px] text-muted leading-snug">' + esc(p.note) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        box.querySelectorAll('.deck-copy-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = pocketPhrasesDeck[Number(btn.dataset.copyIdx)];
+            if (p) copyText(p.phrase, btn);
+          });
+        });
+      }
+
+      // ================= STORIES =================
+      function loadStories() {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORAGE_STORIES) || 'null');
+          if (Array.isArray(data) && data.length > 0) return data;
+        } catch (e) {}
+        try {
+          localStorage.setItem(STORAGE_STORIES, JSON.stringify(seedStories));
+        } catch (e) {}
+        return seedStories.slice();
+      }
+
+      function saveStories(arr) {
+        try { localStorage.setItem(STORAGE_STORIES, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      function renderChapterPills() {
+        const names = ['All'].concat(storyChapters);
+        const box = document.getElementById('story-chapter-pills');
+        box.innerHTML = names.map(function (name) {
+          const cls = name === activeChapter
+            ? 'bg-espresso text-cream shadow-sm'
+            : 'bg-white border border-line text-muted hover:text-espresso';
+          return '<button type="button" data-ch="' + esc(name) + '" class="ch-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium ' + cls + '">' + esc(name) + '</button>';
+        }).join('');
+
+        box.querySelectorAll('.ch-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeChapter = btn.dataset.ch;
+            document.getElementById('stories-abuse-banner').classList.toggle('hidden', activeChapter !== 'Abuse & Survival');
+            renderChapterPills();
+            renderStories();
+          });
+        });
+      }
+
+      function renderStories() {
+        const stories = loadStories().filter(function (s) {
+          return activeChapter === 'All' || s.chapter === activeChapter;
+        });
+        const box = document.getElementById('stories-list');
+        if (stories.length === 0) {
+          box.innerHTML = '<div class="bg-white/70 border border-dashed border-line rounded-2xl p-5 text-center text-xs text-muted italic">No stories in this chapter yet.</div>';
+          return;
+        }
+        box.innerHTML = stories.map(function (s) {
+          const cwHtml = s.hasCW
+            ? '<div class="relative rounded-xl bg-blushWash border border-blush/50 p-3 overflow-hidden">' +
+                '<p class="text-xs text-espresso/50 blur-[3px] select-none line-clamp-2">' + esc(s.body) + '</p>' +
+                '<div class="absolute inset-0 flex items-center justify-center bg-cream/40 px-2 text-center">' +
+                  '<span class="text-[11px] font-semibold text-clay bg-white border border-blush px-3 py-1 rounded-full">Content note · Tap to read</span>' +
+                '</div>' +
+              '</div>'
+            : '<p class="text-xs text-espresso/85 leading-relaxed line-clamp-3">' + esc(s.body) + '</p>';
+
+          return (
+            '<div class="bg-white rounded-2xl p-4 border border-line shadow-sm space-y-2.5">' +
+              '<div class="flex items-center justify-between text-[10px]">' +
+                '<span class="font-semibold uppercase tracking-wider text-sunset">' + esc(s.chapter) + '</span>' +
+                '<span class="text-muted">' + esc(s.createdAt) + '</span>' +
+              '</div>' +
+              '<button type="button" data-read="' + esc(s.id) + '" class="read-story-btn w-full text-left space-y-1.5">' +
+                '<h3 class="font-serif text-xl font-bold text-espresso leading-snug">' + esc(s.title) + '</h3>' +
+                cwHtml +
+              '</button>' +
+              '<div class="pt-2 border-t border-line flex items-center justify-between">' +
+                '<span class="text-[11px] text-muted italic">— ' + esc(s.author || 'A Sister') + '</span>' +
+                '<button type="button" data-str="' + esc(s.id) + '" class="str-btn text-[11px] font-medium text-sage hover:underline">Strength (' + (s.strength || 0) + ')</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        box.querySelectorAll('.read-story-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openStoryModal(btn.dataset.read);
+          });
+        });
+        box.querySelectorAll('.str-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            incrementStrength(btn.dataset.str, false);
+          });
+        });
+      }
+
+      function openStoryModal(id) {
+        const s = loadStories().find(function (item) { return item.id === id; });
+        if (!s) return;
+        document.getElementById('sr-chapter').textContent = s.chapter;
+        document.getElementById('sr-title').textContent = s.title;
+        document.getElementById('sr-author').textContent = 'Shared by ' + (s.author || 'A Sister') + ' · ' + s.createdAt;
+        document.getElementById('sr-body').textContent = s.body;
+        document.getElementById('sr-strength-count').textContent = s.strength || 0;
+        const cw = document.getElementById('sr-cw');
+        if (s.hasCW) {
+          cw.textContent = 'Content note: sensitive reflection.';
+          cw.classList.remove('hidden');
+        } else {
+          cw.classList.add('hidden');
+        }
+        document.getElementById('sr-strength-btn').onclick = function () {
+          incrementStrength(s.id, true);
+        };
+        document.getElementById('story-reader-modal').classList.remove('hidden');
+      }
+
+      function incrementStrength(id, updateModal) {
+        const arr = loadStories();
+        const found = arr.find(function (s) { return s.id === id; });
+        if (!found) return;
+        found.strength = (found.strength || 0) + 1;
+        saveStories(arr);
+        if (updateModal) {
+          document.getElementById('sr-strength-count').textContent = found.strength;
+        }
+        renderStories();
+        showToast('Strength sent to a sister.');
+      }
+
+      document.getElementById('story-chapter-select').innerHTML = storyChapters.map(function (c) {
+        return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+      }).join('');
+
+      document.getElementById('open-share-story-btn').addEventListener('click', function () {
+        if (activeChapter !== 'All') {
+          document.getElementById('story-chapter-select').value = activeChapter;
+        }
+        document.getElementById('share-story-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('share-story-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const author = document.getElementById('story-penname').value.trim() || 'A Sister';
+        const chapter = document.getElementById('story-chapter-select').value;
+        const title = document.getElementById('story-title-input').value.trim() || chapter;
+        const body = document.getElementById('story-body-input').value.trim();
+        const hasCW = document.getElementById('story-cw-check').checked;
+        if (!body) return;
+
+        const arr = loadStories();
+        arr.unshift({
+          id: 'u-' + Date.now(),
+          chapter: chapter,
+          title: title,
+          author: author,
+          body: body,
+          hasCW: hasCW,
+          strength: 0,
+          createdAt: 'Just now'
+        });
+        saveStories(arr);
+        this.reset();
+        document.getElementById('share-story-modal').classList.add('hidden');
+        activeChapter = 'All';
+        document.getElementById('stories-abuse-banner').classList.add('hidden');
+        renderChapterPills();
+        renderStories();
+        showToast('Posted anonymously.');
+      });
+
+      // ================= JOURNAL =================
+      function loadJournal() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_JOURNAL) || '[]'); } catch (e) { return []; }
+      }
+
+      function saveJournal(list) {
+        try { localStorage.setItem(STORAGE_JOURNAL, JSON.stringify(list)); } catch (e) {}
+      }
+
+      function renderJournal() {
+        const list = loadJournal();
+        document.getElementById('journal-count').textContent = list.length;
+        const box = document.getElementById('journal-entries-list');
+        if (list.length === 0) {
+          box.innerHTML = '<p class="text-xs text-muted italic bg-white/60 rounded-xl p-4 border border-dashed border-line text-center">No entries yet. Everything stays strictly on this device.</p>';
+          return;
+        }
+        box.innerHTML = list.map(function (e, idx) {
+          return (
+            '<div class="bg-white rounded-xl p-3.5 border border-line space-y-1.5">' +
+              '<div class="flex items-center justify-between gap-2 text-[10px]">' +
+                '<span class="font-semibold uppercase tracking-wider text-sunset truncate">' + esc(e.label || 'Journal Entry') + '</span>' +
+                '<div class="flex items-center gap-2 shrink-0">' +
+                  '<span class="text-muted">' + esc(e.date) + '</span>' +
+                  '<button type="button" data-del-idx="' + idx + '" class="del-journal-btn text-muted hover:text-clay font-semibold px-1" title="Delete entry">&times;</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="text-xs text-espresso leading-relaxed whitespace-pre-wrap">' + esc(e.text) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        box.querySelectorAll('.del-journal-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const arr = loadJournal();
+            arr.splice(Number(btn.dataset.delIdx), 1);
+            saveJournal(arr);
+            renderJournal();
+            showToast('Entry removed.');
+          });
+        });
+      }
+
+      document.getElementById('save-journal-btn').addEventListener('click', function () {
+        const titleInput = document.getElementById('journal-title-input');
+        const input = document.getElementById('journal-input');
+        const text = input.value.trim();
+        if (!text) {
+          showToast('Write a line or two first.');
+          return;
+        }
+        const list = loadJournal();
+        list.unshift({
+          id: 'j-' + Date.now(),
+          label: titleInput.value.trim() || 'Private Entry',
+          text: text,
+          date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        });
+        saveJournal(list);
+        titleInput.value = '';
+        input.value = '';
+        renderJournal();
+        showToast('Saved privately on device.');
+      });
+
+      document.getElementById('open-clear-journal-btn').addEventListener('click', function () {
+        if (loadJournal().length === 0) {
+          showToast('No entries to clear.');
+          return;
+        }
+        document.getElementById('clear-journal-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('confirm-clear-journal-btn').addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_JOURNAL); } catch (err) {}
+        renderJournal();
+        document.getElementById('clear-journal-modal').classList.add('hidden');
+        showToast('Journal cleared.');
+      });
+
+      // Initial render
+      renderLibraryFilters();
+      renderLibrary();
+      renderPocketPhrasesDeck();
+      renderChapterPills();
+      renderStories();
+      renderJournal();
+    });
+  </script>
+</body>
+</html>
