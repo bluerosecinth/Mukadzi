@@ -99,6 +99,63 @@
     }
   </style>
 </head>
+<!-- Dynamic 180x180 PNG Apple Touch Icon (Zero extra files needed) -->
+<link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="">
+<script>
+  (function () {
+    const size = 180;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+
+    // Sunset orange to warm blush pink gradient background
+    const grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, '#D96B43');   // Sunset Orange
+    grad.addColorStop(1, '#E5A9A9');   // Blush Pink
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    // Subtle soft glow in center
+    const glow = ctx.createRadialGradient(size / 2, size / 2, 10, size / 2, size / 2, 85);
+    glow.addColorStop(0, 'rgba(252, 248, 244, 0.28)');
+    glow.addColorStop(1, 'rgba(252, 248, 244, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = '#FCF8F4';
+    ctx.fillStyle = '#FCF8F4';
+    ctx.lineWidth = 4.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Delicate crescent / sickle arc
+    ctx.beginPath();
+    ctx.arc(90, 96, 42, Math.PI * 0.22, Math.PI * 1.38, false);
+    ctx.stroke();
+
+    // Minimalist botanical flower petals inside
+    const cx = 94, cy = 84;
+    for (let i = 0; i < 5; i++) {
+      const angle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+      const px = cx + Math.cos(angle) * 14;
+      const py = cy + Math.sin(angle) * 14;
+      ctx.beginPath();
+      ctx.ellipse(px, py, 9, 13, angle + Math.PI / 2, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Center seed dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Inject as real PNG data URL for iOS Safari
+    const pngUrl = canvas.toDataURL('image/png');
+    const iconLink = document.getElementById('dynamic-apple-icon');
+    if (iconLink) iconLink.href = pngUrl;
+  })();
+</script>
 <body class="min-h-screen flex items-center justify-center sm:py-6">
 
   <!-- Mobile-First App Shell -->
