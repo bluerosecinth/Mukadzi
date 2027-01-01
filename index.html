@@ -1432,5 +1432,280 @@
       renderJournal();
     });
   </script>
+  <!-- Mukadzi ZW: Optional 4-Digit PIN Lock + AES-GCM Encryption -->
+<style>
+  #mukadzi-lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(155deg, #D96B43 0%, #E5A9A9 100%);
+    color: #FCF8F4;
+    font-family: system-ui, -apple-system, sans-serif;
+    text-align: center;
+  }
+  #mukadzi-lock-screen.active { display: flex; }
+  .lock-card {
+    width: 100%;
+    max-width: 320px;
+    background: rgba(45, 36, 30, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  }
+  .lock-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .lock-sub {
+    font-size: 13px;
+    opacity: 0.92;
+    margin: 0 0 18px;
+  }
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 16px 0 22px;
+  }
+  .pin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #FCF8F4;
+    transition: background 0.15s ease;
+  }
+  .pin-dot.filled { background: #FCF8F4; }
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .pin-btn {
+    height: 54px;
+    border: none;
+    border-radius: 16px;
+    background: rgba(252, 248, 244, 0.18);
+    color: #FCF8F4;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .pin-btn:active { background: rgba(252, 248, 244, 0.35); }
+  .lock-error {
+    min-height: 18px;
+    font-size: 12px;
+    color: #FFE4DE;
+    margin-bottom: 10px;
+  }
+  .lock-reset {
+    margin-top: 16px;
+    background: none;
+    border: none;
+    color: #FCF8F4;
+    font-size: 12px;
+    text-decoration: underline;
+    opacity: 0.85;
+    cursor: pointer;
+  }
+</style>
+
+<div id="mukadzi-lock-screen" aria-modal="true" role="dialog">
+  <div class="lock-card">
+    <h2 class="lock-title" id="lock-title">Enter your PIN</h2>
+    <p class="lock-sub" id="lock-sub">Your reflections stay encrypted on this device.</p>
+    <div class="pin-dots" id="pin-dots">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+    <div class="lock-error" id="lock-error"></div>
+    <div class="pin-pad">
+      <button class="pin-btn" data-key="1">1</button>
+      <button class="pin-btn" data-key="2">2</button>
+      <button class="pin-btn" data-key="3">3</button>
+      <button class="pin-btn" data-key="4">4</button>
+      <button class="pin-btn" data-key="5">5</button>
+      <button class="pin-btn" data-key="6">6</button>
+      <button class="pin-btn" data-key="7">7</button>
+      <button class="pin-btn" data-key="8">8</button>
+      <button class="pin-btn" data-key="9">9</button>
+      <button class="pin-btn" data-key="clear" style="font-size:13px;">Clear</button>
+      <button class="pin-btn" data-key="0">0</button>
+      <button class="pin-btn" data-key="back">⌫</button>
+    </div>
+    <button class="lock-reset" id="lock-reset-btn">Forgot PIN? Reset local app</button>
+  </div>
+</div>
+
+<script>
+  const MukadziVault = (() => {
+    const SALT_KEY = 'mukadzi_vault_salt';
+    const CHECK_KEY = 'mukadzi_vault_check';
+    const NOTE_KEY = 'mukadzi_encrypted_notes';
+
+    let sessionKey = null; // Held only in memory while unlocked
+    let mode = 'unlock';   // 'setup' | 'unlock'
+    let enteredPin = '';
+
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+    const fromB64 = (str) => Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+
+    async function deriveKey(pin, saltBytes) {
+      const baseKey = await crypto.subtle.importKey(
+        'raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations: 120000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptWithKey(key, plainText) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const cipher = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv }, key, enc.encode(plainText)
+      );
+      return JSON.stringify({ iv: toB64(iv), data: toB64(cipher) });
+    }
+
+    async function decryptWithKey(key, payloadJson) {
+      const { iv, data } = JSON.parse(payloadJson);
+      const plain = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: fromB64(iv) }, key, fromB64(data)
+      );
+      return dec.decode(plain);
+    }
+
+    // Public helpers for saving/loading encrypted journal notes
+    async function saveNote(plainText) {
+      if (!sessionKey) throw new Error('Vault is locked');
+      const encrypted = await encryptWithKey(sessionKey, plainText);
+      localStorage.setItem(NOTE_KEY, encrypted);
+    }
+
+    async function loadNote() {
+      if (!sessionKey) return null;
+      const raw = localStorage.getItem(NOTE_KEY);
+      if (!raw) return '';
+      return decryptWithKey(sessionKey, raw);
+    }
+
+    function hasPin() {
+      return Boolean(localStorage.getItem(SALT_KEY) && localStorage.getItem(CHECK_KEY));
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll('#pin-dots .pin-dot');
+      dots.forEach((d, i) => d.classList.toggle('filled', i < enteredPin.length));
+    }
+
+    function showScreen(nextMode) {
+      mode = nextMode;
+      enteredPin = '';
+      updateDots();
+      document.getElementById('lock-error').textContent = '';
+      document.getElementById('lock-title').textContent =
+        mode === 'setup' ? 'Create a 4-digit PIN' : 'Welcome back';
+      document.getElementById('lock-sub').textContent =
+        mode === 'setup'
+          ? 'This encrypts your journal on this phone only.'
+          : 'Enter your PIN to unlock your encrypted space.';
+      document.getElementById('lock-reset-btn').style.display =
+        mode === 'unlock' ? 'inline-block' : 'none';
+      document.getElementById('mukadzi-lock-screen').classList.add('active');
+    }
+
+    function hideScreen() {
+      document.getElementById('mukadzi-lock-screen').classList.remove('active');
+      enteredPin = '';
+      updateDots();
+    }
+
+    async function submitPin() {
+      const errorEl = document.getElementById('lock-error');
+      if (mode === 'setup') {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const key = await deriveKey(enteredPin, salt);
+        const check = await encryptWithKey(key, 'MUKADZI_OK');
+        localStorage.setItem(SALT_KEY, toB64(salt));
+        localStorage.setItem(CHECK_KEY, check);
+        sessionKey = key;
+        hideScreen();
+        return;
+      }
+
+      try {
+        const salt = fromB64(localStorage.getItem(SALT_KEY));
+        const key = await deriveKey(enteredPin, salt);
+        const verified = await decryptWithKey(key, localStorage.getItem(CHECK_KEY));
+        if (verified === 'MUKADZI_OK') {
+          sessionKey = key;
+          hideScreen();
+        }
+      } catch {
+        errorEl.textContent = 'Incorrect PIN. Please try again.';
+        enteredPin = '';
+        updateDots();
+      }
+    }
+
+    // Wire up keypad
+    document.querySelectorAll('#mukadzi-lock-screen .pin-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        if (key === 'clear') enteredPin = '';
+        else if (key === 'back') enteredPin = enteredPin.slice(0, -1);
+        else if (enteredPin.length < 4) enteredPin += key;
+        updateDots();
+        if (enteredPin.length === 4) submitPin();
+      });
+    });
+
+    // Reset local data if PIN is forgotten
+    document.getElementById('lock-reset-btn').addEventListener('click', () => {
+      if (confirm('This will clear your saved PIN and local journal entries on this device. Continue?')) {
+        localStorage.removeItem(SALT_KEY);
+        localStorage.removeItem(CHECK_KEY);
+        localStorage.removeItem(NOTE_KEY);
+        sessionKey = null;
+        showScreen('setup');
+      }
+    });
+
+    // Auto-lock when user leaves or backgrounds the app
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && hasPin()) {
+        sessionKey = null;
+        showScreen('unlock');
+      }
+    });
+
+    // Lock automatically on launch if user already set a PIN
+    if (hasPin()) showScreen('unlock');
+
+    return {
+      openSetup: () => showScreen('setup'),
+      lockNow: () => { sessionKey = null; showScreen('unlock'); },
+      saveNote,
+      loadNote,
+      hasPin
+    };
+  })();
+</script>
 </body>
 </html>
